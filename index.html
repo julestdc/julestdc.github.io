@@ -6,686 +6,10 @@
   <meta name="description"
         content="Mon portfolio d’apprentissage en BUT GEII à Bordeaux.">
   <title>Mon portfolio | BUT GEII</title>
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
 
-  <style>
-
-/* COULEURS DU SITE */
-:root {
-  --papier: #faf9f5;
-  --encre: #22221f;
-  --secondaire: #56594f;
-  --ligne: #cecfc1;
-  --terre: #b54f31;
-  --peche: #edc3a7;
-  --vert: #dce5d4;
-  --lavande: #e0dfee;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--papier);
-  color: var(--encre);
-  font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
-}
-
-a { color: inherit; }
-a:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--terre);
-  outline-offset: 5px;
-}
-
-.largeur {
-  width: min(1200px, 90%);
-  margin-inline: auto;
-}
-
-header { border-bottom: 1px solid var(--ligne); }
-
-.entete, nav, .pied {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.entete { min-height: 86px; }
-
-.marque {
-  text-decoration: none;
-  font: bold 1.5rem Georgia, serif;
-  letter-spacing: -.05em;
-}
-
-nav { flex-wrap: nowrap; white-space: nowrap; }
-
-nav a {
-  text-decoration: none;
-  padding-block: .35rem;
-}
-
-nav a:hover, nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: .4rem;
-}
-
-main { min-height: 70vh; }
-
-h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -.045em;
-}
-
-h1 {
-  font-size: clamp(3.1rem, 6.25vw, 5.75rem);
-  margin: 1rem 0;
-}
-
-h1 em { color: var(--terre); }
-
-h2 {
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  margin: 0 0 1.3rem;
-}
-
-h3 { font-size: 1.8rem; margin: 0 0 .6rem; }
-
-.repere {
-  margin: 0;
-  font: .84rem/1.5 Consolas, monospace;
-  text-transform: uppercase;
-  letter-spacing: .09em;
-}
-
-.intro {
-  max-width: 56ch;
-  color: var(--secondaire);
-  font-size: 1.12rem;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5%;
-  align-items: center;
-  padding: 3.5rem 0;
-}
-
-.bouton {
-  display: inline-block;
-  margin-top: .5rem;
-  padding: .7rem 1rem;
-  border-radius: 5px;
-  background: var(--encre);
-  color: white;
-  text-decoration: none;
-}
-
-.bouton:hover { background: var(--terre); }
-
-.section {
-  padding: 2.5rem 0 3rem;
-  border-top: 1px solid var(--ligne);
-}
-
-.vert { background: var(--vert); }
-.lavande { background: var(--lavande); }
-
-.titre-page { padding: 2.7rem 0 2rem; }
-
-.retour {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  text-underline-offset: .2rem;
-}
-
-.fiche {
-  display: grid;
-  grid-template-columns: 1fr 1.55fr;
-  gap: 6%;
-  padding: 1.65rem 0;
-  border-top: 1px solid var(--ligne);
-}
-
-.fiche p { margin: 0 0 .75rem; }
-
-details {
-  border-top: 1px solid var(--ligne);
-  padding: 1.2rem 0;
-}
-
-summary {
-  cursor: pointer;
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-details p { max-width: 72ch; }
-
-footer {
-  margin-top: 2rem;
-  border-top: 1px solid var(--ligne);
-}
-
-.pied {
-  padding: 1.2rem 0;
-  color: var(--secondaire);
-  font-size: .9rem;
-}
-
-[hidden] { display: none !important; }
-
-
-:root {--accent:#c36140;--panel:#f3c3a7;--trace:#372d25;--surface:#efeee8;}
-.sombre {color-scheme:dark;--papier:#20211f;--encre:#f6f1e9;--secondaire:#cecac1;--ligne:#494943;--terre:#f4a27c;--panel:#57382f;--trace:#ffceb0;--surface:#2f302d;}
-.marque,.actions,.rubrique,figcaption,.commandes,.bornes,#exemples,.voyants {display:flex;align-items:center;}
-.marque {gap:.7rem;line-height:1.1;font-weight:500;letter-spacing:-.045em;font-size:clamp(1.35rem,2.1vw,1.9rem)}
-.marque svg {color:var(--terre);flex:none}
-nav {margin-left:auto;gap:clamp(1rem,2.25vw,2.4rem)}
-nav a {font-size:.96rem}
-nav a[aria-current],nav a:hover,.texte:hover,.retour:hover {color:var(--terre)}
-nav a[aria-current] {text-decoration-thickness:2px;text-underline-offset:.52rem}
-button {border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;display:inline-grid;place-items:center;padding:0}
-button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.icone,.commandes button {height:2.5rem;width:2.5rem;border-radius:50%;border:1px solid var(--ligne);flex:none}
-.icone:hover {background:var(--surface)}
-.icone[aria-pressed=true] {background:var(--encre);color:var(--papier)}
-.hero {padding:clamp(3rem,5.6vw,6rem) 0}
-h1 {letter-spacing:-.062em;line-height:1.02;margin:1.5rem 0}
-h1 em {letter-spacing:-.065em}
-h2 {letter-spacing:-.05em;font-size:clamp(2rem,3.55vw,3rem)}
-.repere,.bornes,.note,output,.reglages label {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-.repere{font-size:.8rem;letter-spacing:.085em}
-.lieu {display:flex;align-items:center;gap:.8rem}
-.lieu:before {content:"";width:2.25rem;height:2px;background:var(--accent)}
-.intro {line-height:1.58;margin:1.2rem 0;max-width:58ch}
-.hero .intro {max-width:46ch}
-.actions {gap:1.7rem;margin-top:2rem}
-.bouton {color:var(--papier);padding:.8rem 1.35rem;border-radius:7px;margin:0;font-weight:500}
-.texte {text-underline-offset:.35rem;text-decoration:underline;text-decoration-thickness:1px}
-.instrument {margin:0;overflow:hidden;border-radius:12px;background:var(--panel);color:var(--trace);position:relative}
-.instrument:before {content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(currentColor .8px, transparent .9px);background-size:16px 16px;opacity:.23;mask-image:linear-gradient(transparent 1%,black 24%,black 72%,transparent 86%)}
-figcaption,.rubrique,.bornes {justify-content:space-between}
-figcaption {padding:1.2rem 1.55rem 0}
-.commandes {gap:.45rem}
-.commandes button {border-color:color-mix(in srgb,currentColor 34%,transparent);width:2rem;height:2rem}
-.commandes button:hover,#exemples button:hover {background:#fff5}
-#lecture {background:var(--trace);color:var(--panel)}
-.trace {display:block;width:100%;margin:-2% 0 -1%}
-.reglages {margin:0 5%;padding:1.1rem 0 1.35rem;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);display:grid;grid-template-columns:1fr 1fr;gap:8%}
-.reglages label {font-size:.85rem;display:grid;grid-template-columns:1fr auto;align-items:center}
-.reglages span {font-size:.8rem}
-input[type=range]{appearance:none;display:block;width:100%;min-width:0;grid-column:1/-1;color:inherit;height:24px;margin:.3rem 0 0;background:transparent;cursor:pointer}
-input::-webkit-slider-runnable-track{background:currentColor;height:1.5px}
-input::-webkit-slider-thumb{appearance:none;background:currentColor;width:12px;height:12px;border-radius:50%;margin-top:-5.25px}
-input::-moz-range-track {height:1.5px;background:currentColor}
-input::-moz-range-thumb {background:currentColor;border:none;width:12px;height:12px;border-radius:50%}
-.rubrique {margin-bottom:1.7rem;gap:1rem}
-.rubrique h2 {margin:0}
-.simulation {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.suite {border-top:1px solid var(--ligne);padding-top:2rem;font:1.6rem Georgia,serif}
-.suite a {text-decoration:none}
-.suite a:hover {color:var(--terre)}
-.titre-page {padding:4rem 0 2.5rem}
-.fiche h2 {font-size:clamp(1.9rem,3vw,2.5rem)}
-.fiche p {font-size:1.075rem}
-summary {font:1.8rem Georgia,serif;letter-spacing:-.04em}
-summary::marker {color:var(--terre);font-size:.7em}
-details {margin-top:1rem}
-.simulation {background:var(--surface);padding:clamp(1.5rem,4vw,3rem);border-radius:12px;gap:8%;align-items:center}
-#degres {display:block;font:4rem Georgia,serif;letter-spacing:-.05em}
-.bornes,.note {font-size:.85rem;color:var(--secondaire)}
-.note {margin:1rem 0 3rem;max-width:90ch}
-#exemples,.voyants {gap:.8rem;margin-top:1rem}
-#exemples button {border:1px solid var(--ligne);border-radius:5px;padding:.35rem .8rem}
-.voyants i {width:2.2rem;height:2.2rem;background:var(--ligne);border-radius:50%}
-.voyants i.actif {background:var(--led);box-shadow:0 0 16px color-mix(in srgb,var(--led) 45%,transparent)}
-.voyants i:first-child {--led:#377cda}
-.voyants i:nth-child(2) {--led:#2ca268}
-.voyants i:last-child {--led:#dc4f3d}
-#decision {display:block;margin-top:1rem;font:2rem Georgia,serif}
-dl {display:grid;grid-template-columns:auto 1fr;border-block:1px solid var(--ligne);padding:1rem 0;row-gap:.5rem}
-dd {margin-left:1rem;font-family:monospace;font-size:1rem}
-@media(max-width:980px){
-  .entete {flex-wrap:wrap;gap:.55rem;padding:1rem 0}
-  nav {order:3;flex:0 0 100%;justify-content:center;gap:1.6rem}
-  .reglages label {grid-template-columns:1fr}
-  .hero {gap:3%}
-  .hero .intro {font-size:1rem}
-}
-@media(max-width:760px){
-  .hero,.fiche,.simulation {grid-template-columns:minmax(0,1fr);gap:1.25rem}
-  .hero,.titre-page {padding:2.6rem 0}
-  .hero h1,h1 {font-size:clamp(2.5rem,10.8vw,4.7rem);overflow-wrap:break-word}
-  .hero .intro {max-width:100%}
-  .actions {margin:1.5rem 0 .85rem}
-  .reglages label {grid-template-columns:1fr auto}
-  .rubrique .texte {font-size:.88rem}
-  .section {padding:2rem 0}
-  .fiche h2 {margin-bottom:.5rem}
-  .suite {font-size:1.25rem}
-  .pied {flex-wrap:wrap}
-  .marque {gap:.4rem;font-size:clamp(1.1rem,5.3vw,1.55rem)}
-  .marque svg {width:30px}
-  nav {justify-content:space-between;gap:.35rem}
-  nav a {font-size:clamp(.75rem,3.25vw,.94rem)}
-  .entete {min-width:0}
-}
-@media(max-width:460px){
-  .reglages label {font-size:.75rem;grid-template-columns:1fr}
-  .reglages span {font-size:.75rem}
-  figcaption {padding:1rem 1rem .25rem}
-  .instrument .repere {font-size:.71rem;letter-spacing:.025em}
-  .rubrique h2 {font-size:1.7rem}
-  .actions {gap:1.1rem}
-  .bouton {padding:.72rem 1rem}
-  #exemples button {padding:.3rem .5rem}
-}
-@media(max-width:365px){
-  nav {flex-wrap:wrap;justify-content:center;column-gap:1rem}
-  .rubrique {flex-wrap:wrap}
-}
-
-/* SAÉ SLR */
-.avion svg {width:100%;display:block;color:#343550}
-.avion {min-width:0}
-.avion svg {max-height:21rem}
-.feux-slr g {cursor:pointer;touch-action:manipulation}
-.feux-slr circle:first-child {filter:drop-shadow(0 0 6px var(--couleur))}
-.feux-slr .eteint circle:first-child {fill:#9292a6;filter:none}
-.feux-slr g:hover circle:last-child {stroke:currentColor;stroke-width:1;stroke-dasharray:3 5}
-.commandes-slr {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(.45rem,1.3vw,1.15rem);
-  margin:1rem auto 0;
-  max-width:32rem;
-}
-.commandes-slr label {min-width:0;position:relative}
-.commandes-slr span {display:flex;align-items:center;justify-content:center;gap:.45rem;margin-bottom:.4rem}
-.commandes-slr span:before {content:"";width:.7rem;height:.7rem;background:var(--couleur);border-radius:50%;border:1px solid #2224}
-.commandes-slr .eteint span:before {background:transparent;border-color:currentColor}
-.commandes-slr select {
-  display:block;
-  width:100%;
-  appearance:none;
-  font:inherit;
-  font-size:1rem;
-  color:inherit;
-  background:#ffffff56;
-  padding:.55rem 1.65rem .55rem .8rem;
-  min-height:2.8rem;
-  border:1px solid color-mix(in srgb,currentColor 40%,transparent);
-  border-radius:6px;
-  cursor:pointer;
-}
-.commandes-slr select:focus-visible {outline:2px solid currentColor;outline-offset:3px}
-.commandes-slr select:hover {border-color:currentColor}
-.commandes-slr option {background:var(--papier);color:var(--encre)}
-.commandes-slr label:after {
-  content:"";
-  position:absolute;
-  right:.8rem;
-  bottom:1.28rem;
-  width:.4rem;
-  height:.4rem;
-  border:solid currentColor;
-  border-width:0 1.5px 1.5px 0;
-  transform:rotate(45deg);
-  pointer-events:none;
-}
-.bandeau-slr {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
-#reset-slr {font-size:.92rem;min-height:2.75rem}
-.aide-slr {margin:.3rem 0 1rem;min-height:3.2em;line-height:1.55}
-#lire-feu:disabled {background:transparent;color:inherit;opacity:.65;border:1px solid;cursor:default;text-decoration:none}
-#etat-feu {font-variant-numeric:tabular-nums}
-@media(max-width:1020px) {
-  .commandes-slr select {font-size:.9rem;padding-inline:.5rem 1.3rem}
-  .commandes-slr label:after {right:.55rem}
-  #etat-feu {font-size:.84rem}
-}
-@media(max-width:460px){
-  .commandes-slr {gap:.35rem;margin-top:.5rem}
-  .commandes-slr select {font-size:.875rem;padding-inline:.35rem 1rem}
-  .commandes-slr label:after {right:.45rem;width:.32rem;height:.32rem}
-  .commandes-slr span {font-size:.92rem;gap:.3rem}
-  .bandeau-slr {border-top:1px solid #8888;padding-top:.45rem}
-  .aide-slr {margin:0 0 .7rem}
-  #etat-feu {font-size:.875rem}
-  .lecture-feu {gap:.4rem}
-}
-@media(max-width:360px) {
-  .commandes-slr {grid-template-columns:1fr}
-  .commandes-slr label {display:grid;grid-template-columns:1fr 1.25fr;align-items:center}
-  .commandes-slr span {justify-content:start;margin:0}
-  .commandes-slr select {font-size:1rem}
-}
-.pupitre .repere {font-size:.875rem}
-.modes,.echelle,.lecture-feu {display:flex;align-items:center}
-.modes {margin-top:1rem;gap:.45rem;flex-wrap:wrap}
-.modes button, #lire-feu {
-  min-height:2.7rem;
-  padding:.42rem 1rem;
-  border-radius:6px;
-  font-size:1rem;
-  border:1px solid color-mix(in srgb,currentColor 45%,transparent);
-}
-.modes button[aria-pressed=true], #lire-feu {background:#292a42;color:#fff;border-color:transparent}
-.sombre .modes button[aria-pressed=true],.sombre #lire-feu {background:#eeeefb;color:#222337}
-.pupitre button:hover {text-decoration:underline;text-underline-offset:.2em}
-.pupitre button:focus-visible {outline-color:var(--encre)}
-.duree-feu {font-size:1.12rem;margin:1.1rem 0 1.3rem;font-variant-numeric:tabular-nums}
-.duree-feu strong {font:clamp(2rem,3.8vw,3.25rem)/1.1 Georgia,serif;letter-spacing:-.05em;margin-right:.25rem}
-.chronogramme {position:relative;margin:0 9px}
-.chronogramme svg {display:block;width:100%;height:4rem;overflow:visible}
-#instant {position:absolute;inset:0 auto auto -9px;height:100%;width:calc(100% + 18px);margin:0;touch-action:pan-y}
-#instant::-webkit-slider-runnable-track {background:none;height:100%}
-#instant::-moz-range-track {background:none;height:100%}
-#instant::-webkit-slider-thumb {width:18px;height:100%;border-radius:0;margin:0;background:radial-gradient(circle at center,currentColor 6px,transparent 7px),linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat}
-#instant::-moz-range-thumb {width:18px;height:100%;border-radius:0;background:radial-gradient(circle at center,currentColor 6px,transparent 7px),linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat}
-.echelle,.lecture-feu {justify-content:space-between;font: .9rem/1.5 Consolas,monospace}
-.echelle {margin:.3rem 0 1.3rem}
-.lecture-feu {gap:.6rem;flex-wrap:wrap}
-#lire-feu {font-family:"Segoe UI",Arial,sans-serif;min-width:6.7rem}
-.detail-slr {display:block;max-width:24rem;font-size:.95rem;text-underline-offset:.25rem}
-.detail-slr img {display:block;width:100%;height:auto;border-radius:8px;margin:.9rem 0 .45rem}
-#rafale dl {grid-template-columns:auto minmax(0,1fr)}
-#rafale dd {font-family:Consolas,monospace}
-@media(max-width:900px){
-}
-@media(max-width:760px){
-  .avion svg {max-height:18rem}
-  .modes button {flex:auto;padding:.45rem .55rem}
-  .modes {margin-top:.65rem}
-  .duree-feu {margin:.95rem 0;font-size:1rem}
-  #rafale dl {grid-template-columns:1fr;gap:0}
-  #rafale dd {margin:0}
-  #rafale dt {font-weight:600}
-  #rafale dt:not(:first-child) {margin-top:.6rem}
-  #lire-feu {min-width:5.25rem;padding-inline:.6rem}
-  .lecture-feu {font-size:.85rem}
-}
-
-/* Page de contact */
-@media (min-width:981px) and (max-width:1160px) {
-  .entete {gap:1rem}
-  nav {gap:1.2rem}
-  .marque {font-size:1.3rem}
-}
-@media (max-width:640px) {
-  nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem .25rem}
-  nav a {text-align:center;font-size:clamp(.83rem,3.8vw,.94rem);padding:.55rem 0}
-  .pied {display:grid;grid-template-columns:1fr auto;gap:.45rem 1rem}
-  .pied span:last-child {grid-column:1/-1}
-}
-.contact-contenu {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(2rem,6vw,6rem);
-  align-items:center;
-  padding:clamp(3rem,6vw,6.5rem) 0;
-}
-.contact-contenu h1 {margin:1rem 0 1.5rem}
-.contact-contenu .intro {max-width:45ch}
-.coordonnees {max-width:29rem;margin-top:2rem;padding-top:1.35rem;border-top:1px solid var(--ligne)}
-.ligne-email {display:flex;align-items:center;gap:.8rem;font-size:1.1rem}
-.ligne-email svg {color:var(--terre)}
-.adresse-contact {margin-left:auto;overflow-wrap:anywhere}
-.coordonnees p {margin:.55rem 0 0;color:var(--secondaire)}
-.courrier {
-  background:var(--panel);
-  color:var(--trace);
-  --pli:#d17c56;
-  --feuille:#fff9ed;
-  --rabat:#f5ae81;
-  --face:#fac7a3;
-  border-radius:12px;
-  overflow:hidden;
-}
-.sombre .courrier {--pli:#713c2d;--feuille:#38312b;--rabat:#894830;--face:#a7563b}
-.courrier svg {display:block;width:100%}
-@media(max-width:820px) {
-  .contact-contenu {grid-template-columns:minmax(0,1fr);gap:2rem;padding:2.6rem 0}
-  .contact-contenu .intro {max-width:56ch}
-  .coordonnees {margin-top:1.4rem}
-  .courrier svg {max-height:21rem}
-}
-
-/* Les mêmes planches techniques relient l’accueil, les projets et le parcours. */
-.ciel { background: #d7e5ef; }
-.galerie {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.2vw, 2rem);
-}
-.projet, .dossier, .etudes a { text-decoration: none; }
-.projet { display: flex; flex-direction: column; align-items: flex-start; }
-.planche {
-  display: grid;
-  grid-template: minmax(0,1fr) / minmax(0,1fr);
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1.53;
-  overflow: hidden;
-  border-radius: 12px;
-  background-image: radial-gradient(#25252129 .85px, transparent 1px);
-  background-size: 15px 15px;
-  background-position: center;
-}
-.planche > * {
-  width: 90%;
-  height: 90%;
-  object-fit: contain;
-  min-height: 0;
-}
-.planche.ciel > svg { transform: rotate(20deg); }
-a:hover .planche > *, a:focus-visible .planche > * { scale: 1.055; }
-a .planche > * { transition: scale .32s ease; }
-.projet .repere { color: var(--secondaire); margin: 1.4rem 0 .58rem; }
-.projet :is(h2,h3) {
-  font-size: clamp(1.75rem, 2.7vw, 2.45rem);
-  margin: 0 0 .85rem;
-  letter-spacing: -.05em;
-}
-.projet .description { color: var(--secondaire); margin: 0 0 1rem; max-width: 39ch; }
-/* Actions de la galerie et des projets à la une */
-:root {
-  --fond-projet: var(--panel);
-  --libelle-projet: var(--trace);
-  --survol-projet: #a64429;
-  --libelle-survol: #fffaf6;
-}
-.sombre {
-  --fond-projet: #ff7565;
-  --libelle-projet: #2a1311;
-  --survol-projet: #ff9888;
-  --libelle-survol: var(--libelle-projet);
-}
-:is(.projet, .dossier, .rubrique) .texte {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: .68rem 1.12rem;
-  border-radius: 6px;
-  color: var(--libelle-projet);
-  background-color: var(--fond-projet);
-  font-weight: 500;
-  line-height: 1.35;
-  text-align: center;
-  text-decoration: none;
-  transition: background-color .2s ease, color .2s ease;
-}
-.projet .texte { margin-top: auto; }
-:is(.projet, .dossier):is(:hover, :focus-visible) .texte,
-.rubrique .texte:is(:hover, :focus-visible) {
-  background-color: var(--survol-projet);
-  color: var(--libelle-survol);
-}
-.rubrique:not(.suite) { flex-wrap: wrap; }
-@media (max-width: 460px) {
-  .rubrique .texte { padding-inline: .75rem; }
-}
-.etudes a:hover h3 { color: var(--terre); }
-#projets details { margin-top: 3.25rem; }
-#projets .titre-page, #personnels .titre-page { padding-bottom: 1.25rem; }
-#projets details ul {display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:1.75rem}
-.ouverture, .dossier, .pupitre {
-  display: grid;
-  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-}
-.ouverture {padding-block:clamp(2rem,4vw,4rem)}
-.ouverture h1 {font-size:clamp(3rem,5.4vw,5rem);text-wrap:balance}
-.ouverture .intro {margin-bottom:0}
-.dossier {color:#25243a; padding-left:clamp(1.5rem,4vw,4rem); border-radius:12px}
-.dossier .planche {aspect-ratio:1.35;mask-image:linear-gradient(90deg, transparent,black 16%)}
-.dossier .planche img {width:83%;height:83%}
-.dossier h2 {margin-top:1rem}
-.dossier .texte {margin-top:.7rem}
-.avion {color:#292a42; padding:clamp(.85rem,2vw,1.8rem);border-radius:12px;color-scheme:light}
-.pupitre {background:var(--surface);padding:clamp(1.2rem,3vw,2.6rem);border-radius:12px}
-.pupitre .duree-feu {margin-top:0}
-.chronologie {margin:0;padding:0;list-style:none}
-.chronologie li {
-  display:grid;
-  grid-template-columns: 19% minmax(0, 1fr);
-  gap: 5%;
-  padding: 2.55rem 0;
-  border-top: 1px solid var(--ligne);
-}
-.chronologie .repere {color:var(--terre);margin-top:.55rem}
-.chronologie h2 {font-size:clamp(2rem,3.3vw,2.85rem)}
-.chronologie p:not(.repere) {color:var(--secondaire);max-width:70ch;font-size:1.07rem}
-.chronologie p:last-child {margin-bottom:0}
-.etudes {display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.8rem}
-.etudes .planche {aspect-ratio:2.1;margin-bottom:1.25rem}
-.etudes h3 {font-size:1.75rem}
-.etudes p {margin-top:.5rem}
-@media (max-width: 900px) {
-  .ouverture {grid-template-columns:1fr 1.1fr;gap:1.5rem}
-  .dossier {padding-block:1.5rem}
-  .chronologie li {grid-template-columns:22% minmax(0,1fr)}
-}
-@media (max-width: 760px) {
-  .ouverture,.dossier,.pupitre,.galerie,.etudes,.chronologie li {grid-template-columns:minmax(0,1fr)}
-  .galerie {gap:2.6rem}
-  .ouverture h1 {font-size:clamp(2.6rem,10vw,4rem)}
-  .dossier {padding:0 0 1.8rem;gap:1.4rem}
-  .dossier .planche {grid-row:1;mask-image:none;aspect-ratio:1.65}
-  .dossier > div:first-child {padding-inline:1.4rem}
-  .chronologie li {gap:.85rem;padding:1.9rem 0}
-  .chronologie .repere {margin:0}
-  .projet .repere {margin-top:1.1rem}
-  .projet :is(h2,h3) {font-size:2rem}
-  .projet .texte {margin-top:0}
-  .pupitre {gap:1.25rem}
-}
-@media (prefers-reduced-motion: reduce) {
-  a .planche > *, :is(.projet, .dossier, .rubrique) .texte {transition:none}
-}
-.page { scroll-margin-top: 15rem; }
-
-/* Qui suis-je ? */
-.bio {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-  padding: clamp(2.6rem, 4.7vw, 4.5rem) 0;
-}
-.bio .intro { max-width: 53ch; }
-.bio .actions { flex-wrap: wrap; row-gap: 1rem; }
-.oscillo {
-  margin: 0;
-  background: var(--panel);
-  border-radius: 12px;
-  color: var(--trace);
-  background-image: radial-gradient(color-mix(in srgb, currentColor 18%, transparent) .85px, transparent .95px);
-  background-size: 16px 16px;
-  background-position: center;
-}
-.oscillo svg { width: 96%; margin: 1.5% auto 0; display: block; }
-.oscillo figcaption {
-  font: .875rem/1.48 Consolas, monospace;
-  display: block;
-  padding: .9rem 0 1.05rem;
-  margin: 0 6%;
-  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-}
-#qui-suis-je h2 em { color: var(--terre); }
-.gestes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3.8vw, 3.5rem);
-  margin-top: 2rem;
-}
-.gestes article { display: flex; flex-direction: column; align-items: start; }
-.gestes svg {
-  width: 3rem;
-  height: 3rem;
-  color: var(--terre);
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.9;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  margin-bottom: 1.1rem;
-}
-.gestes p, .suite-bio p {
-  margin: .35rem 0 1.25rem;
-  color: var(--secondaire);
-  max-width: 62ch;
-  font-size: 1.05rem;
-}
-.gestes .texte, .suite-bio .texte {
-  display: inline-block;
-  text-decoration: none;
-  background: var(--fond-projet);
-  color: var(--libelle-projet);
-  border-radius: 6px;
-  padding: .65rem 1rem;
-  margin-top: auto;
-  font-weight: 500;
-}
-#qui-suis-je :is(.gestes, .suite-bio) a:is(:hover, :focus-visible) {
-  background: var(--survol-projet);
-  color: var(--libelle-survol);
-}
-.suite-bio {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 5%;
-  padding: clamp(1.5rem, 3.5vw, 3rem);
-  background: var(--surface);
-  border-radius: 12px;
-}
-.suite-bio h2 {max-width: 14ch; margin: 0;}
-@media (max-width: 850px) {
-  .bio, .gestes, .suite-bio { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .bio .intro, .gestes p { max-width: 65ch; }
-  .oscillo { width: 100%; max-width: 34rem; justify-self: center; }
-  .gestes article { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 1rem; }
-  .gestes svg {width: 100%; height: auto; margin: 0;}
-  .gestes h3 {align-self: center; margin: 0;}
-  .gestes p, .gestes .texte { grid-column: 2; justify-self: start; }
-  .gestes p {margin-top: .75rem;}
-  .suite-bio h2 {max-width: none;}
-  .suite-bio {gap: .8rem;}
-}
-@media (max-width: 480px) {
-  .gestes p, .gestes .texte { grid-column: 1 / -1; }
-  .oscillo figcaption {font-size: .81rem;}
-  .bio .repere {letter-spacing: .04em;}
-  .bio h1 {font-size: clamp(2.9rem, 13vw, 3.8rem);}
-}
-
-</style>
-  
+  <link rel="stylesheet" href="style.css">
+  <script defer src="carnet.js"></script>
 </head>
 
 <body>
@@ -728,6 +52,7 @@ a .planche > * { transition: scale .32s ease; }
         <a href="#qui-suis-je">Qui suis-je ?</a>
         <a href="#projets">Projets</a>
         <a href="#competences">Compétences</a>
+        <a href="#laboratoire">Laboratoire</a>
         <a href="#parcours">Parcours</a>
         <a href="#contact">Me contacter</a>
       </nav>
@@ -783,7 +108,7 @@ a .planche > * { transition: scale .32s ease; }
         <div class="rubrique"><h2>Projets à la une</h2><a class="texte" href="#projets">Tous les projets</a></div>
         <div class="galerie">
           <a class="projet" href="#tdb">
-            <div class="planche vert"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyOTNlMzIiIHN0cm9rZS13aWR0aD0iMS43Ij4NCiAgPHBhdGggZD0iTTkyIDIwdjE0bS03IDBoMTR2MzJIODV6TTkyIDY2djI4bS03IDBoMTR2MzJIODV6TTkyIDEyNnYyOG0tNyAwaDE0djMySDg1ek05MiAxODZ2MjBtLTE0IDBoMjhtLTI0IDVoMjBtLTE2IDVoMTJNOTIgODBoMTE2TTkyIDE0MGgxMTYiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiI+PGNpcmNsZSBjeD0iOTIiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTQwIiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSIyMTEiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjE0MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTciIHI9IjMiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiIgc3Ryb2tlPSJub25lIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIj4NCiAgICA8dGV4dCB4PSIxMDUiIHk9IjIxIj4rNSBWPC90ZXh0Pjx0ZXh0IHg9IjE1IiB5PSI1NCI+NDYsMSBrzqk8L3RleHQ+PHRleHQgeD0iMzEiIHk9IjExNCI+MzAwIM6pPC90ZXh0Pjx0ZXh0IHg9IjIzIiB5PSIxNzQiPjMsNiBrzqk8L3RleHQ+DQogICAgPHRleHQgeD0iMTQ1IiB5PSI3MSI+MzkwIG1WPC90ZXh0Pjx0ZXh0IHg9IjE0NSIgeT0iMTMxIj4zNjAgbVY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Pont diviseur de tension à deux sorties"></div>
+            <div class="planche vert"><img src="pont.svg" alt="Pont diviseur de tension à deux sorties"></div>
             <p class="repere">Travaux pratiques · Électronique</p>
             <h3>Thermomètre de bain</h3>
             <span class="texte">Simuler les seuils</span>
@@ -795,7 +120,7 @@ a .planche > * { transition: scale .32s ease; }
             <span class="texte">Tester les trois LED</span>
           </a>
           <a class="projet" href="#arduino">
-            <div class="planche lavande"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzM0NGUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCiA8ZGVmcz4NCiAgPHBhdHRlcm4gaWQ9InBpbnMiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMSAxaDd2OEgxeiIgZmlsbD0iIzM3MzQ0ZSIvPjxjaXJjbGUgY3g9IjQuNSIgY3k9IjUiIHI9IjEiIHN0cm9rZT0iI2U2ZTFmNCIvPjwvcGF0dGVybj4NCiAgPHBhdHRlcm4gaWQ9ImxlZ3MiIHdpZHRoPSI3IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0yIDB2OG0zLTh2OCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPg0KIDwvZGVmcz4NCiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTcgMTMwIDEyMCkiPg0KICA8cGF0aCBkPSJNMzUgNDRIMjIwbDEyIDEydjMwbDYgNnY4MWwtMTAgMTB2MTBIMzVaIi8+DQogIDxwYXRoIGQ9Ik0zNSA0OEgyMjBsMTIgMTJNMzUgMTk3aDE5NXYtMTJsMTItMTFWOTRsLTQtMk0zNSAxOTN2NCIvPg0KICA8cGF0aCBkPSJNODEgNTBoNzJ2MTBIODF6TTE2MiA1MGg2M3YxMGgtNjN6TTgxIDE4MGg4MXYxMEg4MXpNMTcxIDE4MGg1NHYxMGgtNTR6IiBmaWxsPSJ1cmwoI3BpbnMpIi8+DQogIDxwYXRoIGQ9Ik0xNiA2NWg0NHYzN0gxNnpNMTYgNjV2MzdsNCA0aDQwdi00TTIzIDY1djM3bTI1LTM3djM3TTE3IDczaDZtLTYgMjFoNk0yOSAxNTFoMzl2MjRIMjl6TTM0IDE1MXYyNG0yNS0yNHYyNE0yOSAxNThoLTR2MTBoNCIvPg0KICA8cGF0aCBkPSJNMTA4IDEyMWg5OHY0MGgtOTh6IiBmaWxsPSJ1cmwoI2xlZ3MpIi8+PHJlY3QgeD0iMTA2IiB5PSIxMjgiIHdpZHRoPSIxMDIiIGhlaWdodD0iMjYiIGZpbGw9IiNlMWRmZWQiLz48cGF0aCBkPSJNMTA2IDEzN2E0IDQgMCAwIDEgMCA4TTExMSAxMzFoOTN2MjBoLTkzIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgPGcgc3Ryb2tlLXdpZHRoPSIxIj48cGF0aCBkPSJNODUgNjB2MTBsMjMgMjNoMjFsMjMgMjN2Nk05MiA2MHY5bDIxIDIxaDE5bDI0IDI0djlNOTkgNjB2OGwxOCAxOGgxNmwyOCAyOHY4TTEwNiA2MHY3bDE2IDE2aDEzbDMwIDMwdjlNMTcyIDYwdjIzbC05IDl2OWw5IDl2MTJNMTc5IDYwdjI1bC0xMSAxMXY0bDEwIDEwdjEyTTE4NiA2MHYyN2wtMTIgMTEgMTEgMTF2MTNNMTkzIDYwdjMwbC05IDkgMTAgMTB2MTNNMTEyIDE4MGwxOC0xOG0tMTAgMTggMTgtMThtLTEwIDE4IDE4LTE4bS0xMCAxOCAxOC0xOG0tMTAgMTggMTgtMThNNjQgODJoMTFsMTUgMTV2MjBsMTMgMTNNNjQgODZoOWwxMyAxM3YyMGwxNyAxN002NSA5MGg2bDExIDExdjIwbDIxIDIxIi8+PC9nPg0KICA8cGF0aCBkPSJNNjUgMTEwbDE1IDE1LTE1IDE1LTE1LTE1ek0xMDEgOTloMjV2MTFoLTI1ek0yMDMgNzRoMTV2MjNoLTE1ek0yMDkgMTA1aDE1djhoLTE1eiIvPg0KICA8ZyBmaWxsPSIjMzczNDRlIj48Y2lyY2xlIGN4PSI0NSIgY3k9IjUzIiByPSI0Ii8+PGNpcmNsZSBjeD0iNDUiIGN5PSIxODQiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSIxMjYiIHI9IjQiLz48Y2lyY2xlIGN4PSI2OSIgY3k9IjU3IiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSI4MyIgY3k9IjE1NiIgcj0iNyIvPjxjaXJjbGUgY3g9IjgzIiBjeT0iMTcyIiByPSI3Ii8+PHBhdGggZD0iTTc5IDE1Nmg4bS04IDE2aDhNMTUxIDY4aDEwdjEzaC0xMHpNMTM1IDY4aDEwdjhoLTEweiIvPg0KIDwvZz4NCjwvc3ZnPg0K" alt="Illustration d’une carte à microcontrôleur"></div>
+            <div class="planche lavande"><img src="carte.svg" alt="Illustration d’une carte à microcontrôleur"></div>
             <p class="repere">Projet personnel</p>
             <h3>Protège ton Arduino</h3>
             <span class="texte">Découvrir le boîtier</span>
@@ -925,7 +250,7 @@ a .planche > * { transition: scale .32s ease; }
       </div>
       <div class="galerie">
           <a class="projet" href="#tdb">
-            <div class="planche vert"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyOTNlMzIiIHN0cm9rZS13aWR0aD0iMS43Ij4NCiAgPHBhdGggZD0iTTkyIDIwdjE0bS03IDBoMTR2MzJIODV6TTkyIDY2djI4bS03IDBoMTR2MzJIODV6TTkyIDEyNnYyOG0tNyAwaDE0djMySDg1ek05MiAxODZ2MjBtLTE0IDBoMjhtLTI0IDVoMjBtLTE2IDVoMTJNOTIgODBoMTE2TTkyIDE0MGgxMTYiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiI+PGNpcmNsZSBjeD0iOTIiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTQwIiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSIyMTEiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjE0MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTciIHI9IjMiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiIgc3Ryb2tlPSJub25lIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIj4NCiAgICA8dGV4dCB4PSIxMDUiIHk9IjIxIj4rNSBWPC90ZXh0Pjx0ZXh0IHg9IjE1IiB5PSI1NCI+NDYsMSBrzqk8L3RleHQ+PHRleHQgeD0iMzEiIHk9IjExNCI+MzAwIM6pPC90ZXh0Pjx0ZXh0IHg9IjIzIiB5PSIxNzQiPjMsNiBrzqk8L3RleHQ+DQogICAgPHRleHQgeD0iMTQ1IiB5PSI3MSI+MzkwIG1WPC90ZXh0Pjx0ZXh0IHg9IjE0NSIgeT0iMTMxIj4zNjAgbVY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Pont diviseur de tension à deux sorties"></div>
+            <div class="planche vert"><img src="pont.svg" alt="Pont diviseur de tension à deux sorties"></div>
             <p class="repere">Travaux pratiques · Électronique</p>
             <h2>Thermomètre de bain</h2>
             <p class="description">Comment convertir la température de l’eau en tension et commander un seul voyant à la fois ?</p>
@@ -939,7 +264,7 @@ a .planche > * { transition: scale .32s ease; }
             <span class="texte">Tester les trois LED</span>
           </a>
           <a class="projet" href="#personnels">
-            <div class="planche lavande"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzM0NGUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCiA8ZGVmcz4NCiAgPHBhdHRlcm4gaWQ9InBpbnMiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMSAxaDd2OEgxeiIgZmlsbD0iIzM3MzQ0ZSIvPjxjaXJjbGUgY3g9IjQuNSIgY3k9IjUiIHI9IjEiIHN0cm9rZT0iI2U2ZTFmNCIvPjwvcGF0dGVybj4NCiAgPHBhdHRlcm4gaWQ9ImxlZ3MiIHdpZHRoPSI3IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0yIDB2OG0zLTh2OCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPg0KIDwvZGVmcz4NCiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTcgMTMwIDEyMCkiPg0KICA8cGF0aCBkPSJNMzUgNDRIMjIwbDEyIDEydjMwbDYgNnY4MWwtMTAgMTB2MTBIMzVaIi8+DQogIDxwYXRoIGQ9Ik0zNSA0OEgyMjBsMTIgMTJNMzUgMTk3aDE5NXYtMTJsMTItMTFWOTRsLTQtMk0zNSAxOTN2NCIvPg0KICA8cGF0aCBkPSJNODEgNTBoNzJ2MTBIODF6TTE2MiA1MGg2M3YxMGgtNjN6TTgxIDE4MGg4MXYxMEg4MXpNMTcxIDE4MGg1NHYxMGgtNTR6IiBmaWxsPSJ1cmwoI3BpbnMpIi8+DQogIDxwYXRoIGQ9Ik0xNiA2NWg0NHYzN0gxNnpNMTYgNjV2MzdsNCA0aDQwdi00TTIzIDY1djM3bTI1LTM3djM3TTE3IDczaDZtLTYgMjFoNk0yOSAxNTFoMzl2MjRIMjl6TTM0IDE1MXYyNG0yNS0yNHYyNE0yOSAxNThoLTR2MTBoNCIvPg0KICA8cGF0aCBkPSJNMTA4IDEyMWg5OHY0MGgtOTh6IiBmaWxsPSJ1cmwoI2xlZ3MpIi8+PHJlY3QgeD0iMTA2IiB5PSIxMjgiIHdpZHRoPSIxMDIiIGhlaWdodD0iMjYiIGZpbGw9IiNlMWRmZWQiLz48cGF0aCBkPSJNMTA2IDEzN2E0IDQgMCAwIDEgMCA4TTExMSAxMzFoOTN2MjBoLTkzIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgPGcgc3Ryb2tlLXdpZHRoPSIxIj48cGF0aCBkPSJNODUgNjB2MTBsMjMgMjNoMjFsMjMgMjN2Nk05MiA2MHY5bDIxIDIxaDE5bDI0IDI0djlNOTkgNjB2OGwxOCAxOGgxNmwyOCAyOHY4TTEwNiA2MHY3bDE2IDE2aDEzbDMwIDMwdjlNMTcyIDYwdjIzbC05IDl2OWw5IDl2MTJNMTc5IDYwdjI1bC0xMSAxMXY0bDEwIDEwdjEyTTE4NiA2MHYyN2wtMTIgMTEgMTEgMTF2MTNNMTkzIDYwdjMwbC05IDkgMTAgMTB2MTNNMTEyIDE4MGwxOC0xOG0tMTAgMTggMTgtMThtLTEwIDE4IDE4LTE4bS0xMCAxOCAxOC0xOG0tMTAgMTggMTgtMThNNjQgODJoMTFsMTUgMTV2MjBsMTMgMTNNNjQgODZoOWwxMyAxM3YyMGwxNyAxN002NSA5MGg2bDExIDExdjIwbDIxIDIxIi8+PC9nPg0KICA8cGF0aCBkPSJNNjUgMTEwbDE1IDE1LTE1IDE1LTE1LTE1ek0xMDEgOTloMjV2MTFoLTI1ek0yMDMgNzRoMTV2MjNoLTE1ek0yMDkgMTA1aDE1djhoLTE1eiIvPg0KICA8ZyBmaWxsPSIjMzczNDRlIj48Y2lyY2xlIGN4PSI0NSIgY3k9IjUzIiByPSI0Ii8+PGNpcmNsZSBjeD0iNDUiIGN5PSIxODQiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSIxMjYiIHI9IjQiLz48Y2lyY2xlIGN4PSI2OSIgY3k9IjU3IiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSI4MyIgY3k9IjE1NiIgcj0iNyIvPjxjaXJjbGUgY3g9IjgzIiBjeT0iMTcyIiByPSI3Ii8+PHBhdGggZD0iTTc5IDE1Nmg4bS04IDE2aDhNMTUxIDY4aDEwdjEzaC0xMHpNMTM1IDY4aDEwdjhoLTEweiIvPg0KIDwvZz4NCjwvc3ZnPg0K" alt="Illustration d’une carte à microcontrôleur"></div>
+            <div class="planche lavande"><img src="carte.svg" alt="Illustration d’une carte à microcontrôleur"></div>
             <p class="repere">Projet personnel · Impression 3D</p>
             <h2>Projets personnels</h2>
             <p class="description">Avec « Protège ton Arduino », une boîte personnalisable protège la carte entre deux séances de TP.</p>
@@ -963,7 +288,7 @@ a .planche > * { transition: scale .32s ease; }
         <h1>Thermomètre de bain</h1>
         <p class="intro">Comment indiquer la température de l’eau avec un seul voyant allumé à la fois ? Dans notre binôme, j’ai notamment travaillé sur la conversion de la température en tension et sur le calcul des deux seuils.</p>
         </div>
-        <div class="planche vert"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyOTNlMzIiIHN0cm9rZS13aWR0aD0iMS43Ij4NCiAgPHBhdGggZD0iTTkyIDIwdjE0bS03IDBoMTR2MzJIODV6TTkyIDY2djI4bS03IDBoMTR2MzJIODV6TTkyIDEyNnYyOG0tNyAwaDE0djMySDg1ek05MiAxODZ2MjBtLTE0IDBoMjhtLTI0IDVoMjBtLTE2IDVoMTJNOTIgODBoMTE2TTkyIDE0MGgxMTYiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiI+PGNpcmNsZSBjeD0iOTIiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTQwIiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSIyMTEiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjE0MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTciIHI9IjMiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiIgc3Ryb2tlPSJub25lIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIj4NCiAgICA8dGV4dCB4PSIxMDUiIHk9IjIxIj4rNSBWPC90ZXh0Pjx0ZXh0IHg9IjE1IiB5PSI1NCI+NDYsMSBrzqk8L3RleHQ+PHRleHQgeD0iMzEiIHk9IjExNCI+MzAwIM6pPC90ZXh0Pjx0ZXh0IHg9IjIzIiB5PSIxNzQiPjMsNiBrzqk8L3RleHQ+DQogICAgPHRleHQgeD0iMTQ1IiB5PSI3MSI+MzkwIG1WPC90ZXh0Pjx0ZXh0IHg9IjE0NSIgeT0iMTMxIj4zNjAgbVY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Pont diviseur de tension à deux sorties"></div>
+        <div class="planche vert"><img src="pont.svg" alt="Pont diviseur de tension à deux sorties"></div>
       </div>
       <div class="simulation">
         <div>
@@ -983,6 +308,14 @@ a .planche > * { transition: scale .32s ease; }
       </div>
       <p class="note">Modèle théorique du dossier de conception. Les seuils de 36 °C et 39 °C sont inclus dans la zone verte par convention. Les tolérances des composants peuvent déplacer les seuils réels.</p>
       <article class="fiche">
+        <h2>Notre démarche</h2>
+        <div>
+          <p>En binôme, nous avons étudié un thermomètre de bain pour bébé. Il doit couvrir de 5 à 50 °C et fonctionner au moins 24 h. Le défi est de rendre la température lisible d’un coup d’œil avec une seule LED allumée.</p>
+          <p>J’ai présenté la conversion de la température en tension, les seuils et le bilan d’énergie. Mon binôme a expliqué les comparateurs, la logique et les voyants. Nous avons relié nos deux parties avec l’exemple de l’eau à 37 °C.</p>
+          <a class="texte" href="#competences/manager">Voir la répartition du travail</a>
+        </div>
+      </article>
+      <article class="fiche">
         <h2>Acquisition</h2>
         <div><p>Le capteur LM35DZ fournit 10 mV par degré Celsius. Pour une eau à 37 °C, le capteur délivre donc 370 mV. Sur la plage demandée de 5 à 50 °C, le signal varie de 50 à 500 mV.</p>
         <p>Pour vérifier cette relation, il faut mesurer la tension entre la sortie du capteur et la masse à une température connue.</p></div>
@@ -992,12 +325,24 @@ a .planche > * { transition: scale .32s ease; }
         <div><p>Pour obtenir deux références à partir de 5 V, j’ai dimensionné un pont diviseur de tension à deux sorties. Le même courant de 100 µA traverse les trois résistances en série.</p>
         <p>Entre les deux sorties, la chute de tension vaut seulement 390 − 360 = 30 mV. C’est cette différence qui fixe la résistance du milieu.</p>
         <dl><dt>En haut</dt><dd>4,61 V ÷ 100 µA = 46,1 kΩ</dd><dt>Au milieu</dt><dd>30 mV ÷ 100 µA = 300 Ω</dd><dt>En bas</dt><dd>360 mV ÷ 100 µA = 3,6 kΩ</dd></dl>
-        <p>Pour obtenir les 46,1 kΩ du haut, nous avons retenu trois résistances en série de 43 kΩ, 3 kΩ et 100 Ω.</p></div>
+        <p>Pour obtenir les 46,1 kΩ du haut, nous avons retenu trois résistances en série de 43 kΩ, 3 kΩ et 100 Ω.</p>
+        <a class="action-etude" href="#laboratoire/pont">Essayer le pont dans le laboratoire</a></div>
       </article>
       <article class="fiche"><h2>Commande des voyants</h2><div>
         <p>Les deux comparateurs du montage à MCP6002 détectent le froid sous 360 mV et le chaud au-dessus de 390 mV. Une porte NON-OU (NOR) commande le vert lorsque les deux alertes sont inactives.</p>
         <p>Les trois exemples de la simulation reprennent les cas étudiés dans notre exposé de conception. À 35 °C, on attend le bleu, à 37 °C le vert et à 40 °C le rouge.</p>
         <a href="#competences/concevoir">Voir la compétence Concevoir</a></div>
+      </article>
+      <article class="fiche">
+        <h2>Autonomie</h2>
+        <div><p>Avec le voyant rouge allumé et le régulateur Fairchild, le bilan donne environ 7,52 mA. Pour 24 h et 20 % de marge, il faut prévoir 7,52 × 24 × 1,20 ≈ 217 mAh. Notre choix de conception est une batterie LiPo de 350 mAh à 7,4 V.</p>
+        <p>Cette estimation dépend du régulateur. Avec l’autre référence étudiée, le besoin passe à 245–263 mAh. Il reste à vérifier la capacité utilisable et le maintien du 5 V pendant la décharge.</p></div>
+      </article>
+      <article class="fiche">
+        <h2>Retour sur la conception</h2>
+        <div><p>Une tension de référence correcte ne suffit pas. Si on inverse les entrées du comparateur, le voyant réagit dans le mauvais sens. C’est un des points que nous avons relevés sur le schéma de travail.</p>
+        <p>Ce projet relie l’électronique pour le pont diviseur, la logique numérique pour sélectionner un seul voyant et l’énergie pour choisir la batterie. Dans la fiche technique en anglais du LM35, la valeur <i lang="en">10 mV/°C</i> donne le lien entre la température et la tension.</p>
+        <a class="texte" href="#competences/verifier">Voir les corrections et les contrôles prévus</a></div>
       </article>
     </section>
 
@@ -1105,8 +450,8 @@ a .planche > * { transition: scale .32s ease; }
       <article class="fiche">
         <div>
           <h2>Le clignotement du feu jaune</h2>
-          <a class="detail-slr" href="#schema">
-            <img src="data:image/png;base64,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" width="1178" height="845" loading="lazy" alt="Schéma du NE555 en montage astable. La LED jaune est reliée au signal Chargé et à la sortie 3 par R6.">
+          <a class="detail-slr" href="rafale-ne555.png" target="_blank" rel="noopener">
+            <img src="rafale-ne555.png" width="1178" height="845" loading="lazy" alt="Schéma du NE555 en montage astable. La LED jaune est reliée au signal Chargé et à la sortie 3 par R6.">
             Agrandir le schéma du NE555
           </a>
         </div>
@@ -1118,6 +463,7 @@ a .planche > * { transition: scale .32s ease; }
             <dt>Période</dt><dd>0,693 × (R1 + 2 × R2) × C1 ≈ 1,73 s</dd>
           </dl>
           <p>Le dossier de vérification demande 100 ms toutes les 1,90 s, avec une tolérance de ±20 % sur chaque durée. Les deux valeurs calculées se situent dans les plages attendues de 80 à 120 ms et de 1,52 à 2,28 s.</p>
+          <a class="action-etude" href="#laboratoire/rafale">Modifier les composants du NE555</a>
         </div>
       </article>
       <article class="fiche">
@@ -1145,7 +491,7 @@ a .planche > * { transition: scale .32s ease; }
           <p>Pour transporter une carte dans un sac entre deux TP, il faut protéger les connecteurs et retrouver facilement sa boîte. Ce modèle combine une fermeture magnétique et un marquage personnalisé.</p>
           <span class="texte">Découvrir le boîtier et son affiche</span>
         </div>
-        <div class="planche"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzM0NGUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCiA8ZGVmcz4NCiAgPHBhdHRlcm4gaWQ9InBpbnMiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMSAxaDd2OEgxeiIgZmlsbD0iIzM3MzQ0ZSIvPjxjaXJjbGUgY3g9IjQuNSIgY3k9IjUiIHI9IjEiIHN0cm9rZT0iI2U2ZTFmNCIvPjwvcGF0dGVybj4NCiAgPHBhdHRlcm4gaWQ9ImxlZ3MiIHdpZHRoPSI3IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0yIDB2OG0zLTh2OCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPg0KIDwvZGVmcz4NCiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTcgMTMwIDEyMCkiPg0KICA8cGF0aCBkPSJNMzUgNDRIMjIwbDEyIDEydjMwbDYgNnY4MWwtMTAgMTB2MTBIMzVaIi8+DQogIDxwYXRoIGQ9Ik0zNSA0OEgyMjBsMTIgMTJNMzUgMTk3aDE5NXYtMTJsMTItMTFWOTRsLTQtMk0zNSAxOTN2NCIvPg0KICA8cGF0aCBkPSJNODEgNTBoNzJ2MTBIODF6TTE2MiA1MGg2M3YxMGgtNjN6TTgxIDE4MGg4MXYxMEg4MXpNMTcxIDE4MGg1NHYxMGgtNTR6IiBmaWxsPSJ1cmwoI3BpbnMpIi8+DQogIDxwYXRoIGQ9Ik0xNiA2NWg0NHYzN0gxNnpNMTYgNjV2MzdsNCA0aDQwdi00TTIzIDY1djM3bTI1LTM3djM3TTE3IDczaDZtLTYgMjFoNk0yOSAxNTFoMzl2MjRIMjl6TTM0IDE1MXYyNG0yNS0yNHYyNE0yOSAxNThoLTR2MTBoNCIvPg0KICA8cGF0aCBkPSJNMTA4IDEyMWg5OHY0MGgtOTh6IiBmaWxsPSJ1cmwoI2xlZ3MpIi8+PHJlY3QgeD0iMTA2IiB5PSIxMjgiIHdpZHRoPSIxMDIiIGhlaWdodD0iMjYiIGZpbGw9IiNlMWRmZWQiLz48cGF0aCBkPSJNMTA2IDEzN2E0IDQgMCAwIDEgMCA4TTExMSAxMzFoOTN2MjBoLTkzIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgPGcgc3Ryb2tlLXdpZHRoPSIxIj48cGF0aCBkPSJNODUgNjB2MTBsMjMgMjNoMjFsMjMgMjN2Nk05MiA2MHY5bDIxIDIxaDE5bDI0IDI0djlNOTkgNjB2OGwxOCAxOGgxNmwyOCAyOHY4TTEwNiA2MHY3bDE2IDE2aDEzbDMwIDMwdjlNMTcyIDYwdjIzbC05IDl2OWw5IDl2MTJNMTc5IDYwdjI1bC0xMSAxMXY0bDEwIDEwdjEyTTE4NiA2MHYyN2wtMTIgMTEgMTEgMTF2MTNNMTkzIDYwdjMwbC05IDkgMTAgMTB2MTNNMTEyIDE4MGwxOC0xOG0tMTAgMTggMTgtMThtLTEwIDE4IDE4LTE4bS0xMCAxOCAxOC0xOG0tMTAgMTggMTgtMThNNjQgODJoMTFsMTUgMTV2MjBsMTMgMTNNNjQgODZoOWwxMyAxM3YyMGwxNyAxN002NSA5MGg2bDExIDExdjIwbDIxIDIxIi8+PC9nPg0KICA8cGF0aCBkPSJNNjUgMTEwbDE1IDE1LTE1IDE1LTE1LTE1ek0xMDEgOTloMjV2MTFoLTI1ek0yMDMgNzRoMTV2MjNoLTE1ek0yMDkgMTA1aDE1djhoLTE1eiIvPg0KICA8ZyBmaWxsPSIjMzczNDRlIj48Y2lyY2xlIGN4PSI0NSIgY3k9IjUzIiByPSI0Ii8+PGNpcmNsZSBjeD0iNDUiIGN5PSIxODQiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSIxMjYiIHI9IjQiLz48Y2lyY2xlIGN4PSI2OSIgY3k9IjU3IiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSI4MyIgY3k9IjE1NiIgcj0iNyIvPjxjaXJjbGUgY3g9IjgzIiBjeT0iMTcyIiByPSI3Ii8+PHBhdGggZD0iTTc5IDE1Nmg4bS04IDE2aDhNMTUxIDY4aDEwdjEzaC0xMHpNMTM1IDY4aDEwdjhoLTEweiIvPg0KIDwvZz4NCjwvc3ZnPg0K" alt="Illustration d’une carte à microcontrôleur"></div>
+        <div class="planche"><img src="carte.svg" alt="Illustration d’une carte à microcontrôleur"></div>
       </a>
     </section>
 
@@ -1156,7 +502,7 @@ a .planche > * { transition: scale .32s ease; }
         <h1>Protège ton Arduino</h1>
         <p class="intro">Comment transporter une carte Arduino dans son sac entre deux séances de TP ? Ce projet étudiant répond à ce besoin avec une boîte compacte, conçue et fabriquée par des étudiants grâce à l’impression 3D.</p>
       </div>
-        <div class="planche lavande"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNzM0NGUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCiA8ZGVmcz4NCiAgPHBhdHRlcm4gaWQ9InBpbnMiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMSAxaDd2OEgxeiIgZmlsbD0iIzM3MzQ0ZSIvPjxjaXJjbGUgY3g9IjQuNSIgY3k9IjUiIHI9IjEiIHN0cm9rZT0iI2U2ZTFmNCIvPjwvcGF0dGVybj4NCiAgPHBhdHRlcm4gaWQ9ImxlZ3MiIHdpZHRoPSI3IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0yIDB2OG0zLTh2OCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPg0KIDwvZGVmcz4NCiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTcgMTMwIDEyMCkiPg0KICA8cGF0aCBkPSJNMzUgNDRIMjIwbDEyIDEydjMwbDYgNnY4MWwtMTAgMTB2MTBIMzVaIi8+DQogIDxwYXRoIGQ9Ik0zNSA0OEgyMjBsMTIgMTJNMzUgMTk3aDE5NXYtMTJsMTItMTFWOTRsLTQtMk0zNSAxOTN2NCIvPg0KICA8cGF0aCBkPSJNODEgNTBoNzJ2MTBIODF6TTE2MiA1MGg2M3YxMGgtNjN6TTgxIDE4MGg4MXYxMEg4MXpNMTcxIDE4MGg1NHYxMGgtNTR6IiBmaWxsPSJ1cmwoI3BpbnMpIi8+DQogIDxwYXRoIGQ9Ik0xNiA2NWg0NHYzN0gxNnpNMTYgNjV2MzdsNCA0aDQwdi00TTIzIDY1djM3bTI1LTM3djM3TTE3IDczaDZtLTYgMjFoNk0yOSAxNTFoMzl2MjRIMjl6TTM0IDE1MXYyNG0yNS0yNHYyNE0yOSAxNThoLTR2MTBoNCIvPg0KICA8cGF0aCBkPSJNMTA4IDEyMWg5OHY0MGgtOTh6IiBmaWxsPSJ1cmwoI2xlZ3MpIi8+PHJlY3QgeD0iMTA2IiB5PSIxMjgiIHdpZHRoPSIxMDIiIGhlaWdodD0iMjYiIGZpbGw9IiNlMWRmZWQiLz48cGF0aCBkPSJNMTA2IDEzN2E0IDQgMCAwIDEgMCA4TTExMSAxMzFoOTN2MjBoLTkzIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgPGcgc3Ryb2tlLXdpZHRoPSIxIj48cGF0aCBkPSJNODUgNjB2MTBsMjMgMjNoMjFsMjMgMjN2Nk05MiA2MHY5bDIxIDIxaDE5bDI0IDI0djlNOTkgNjB2OGwxOCAxOGgxNmwyOCAyOHY4TTEwNiA2MHY3bDE2IDE2aDEzbDMwIDMwdjlNMTcyIDYwdjIzbC05IDl2OWw5IDl2MTJNMTc5IDYwdjI1bC0xMSAxMXY0bDEwIDEwdjEyTTE4NiA2MHYyN2wtMTIgMTEgMTEgMTF2MTNNMTkzIDYwdjMwbC05IDkgMTAgMTB2MTNNMTEyIDE4MGwxOC0xOG0tMTAgMTggMTgtMThtLTEwIDE4IDE4LTE4bS0xMCAxOCAxOC0xOG0tMTAgMTggMTgtMThNNjQgODJoMTFsMTUgMTV2MjBsMTMgMTNNNjQgODZoOWwxMyAxM3YyMGwxNyAxN002NSA5MGg2bDExIDExdjIwbDIxIDIxIi8+PC9nPg0KICA8cGF0aCBkPSJNNjUgMTEwbDE1IDE1LTE1IDE1LTE1LTE1ek0xMDEgOTloMjV2MTFoLTI1ek0yMDMgNzRoMTV2MjNoLTE1ek0yMDkgMTA1aDE1djhoLTE1eiIvPg0KICA8ZyBmaWxsPSIjMzczNDRlIj48Y2lyY2xlIGN4PSI0NSIgY3k9IjUzIiByPSI0Ii8+PGNpcmNsZSBjeD0iNDUiIGN5PSIxODQiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSIxMjYiIHI9IjQiLz48Y2lyY2xlIGN4PSI2OSIgY3k9IjU3IiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSI4MyIgY3k9IjE1NiIgcj0iNyIvPjxjaXJjbGUgY3g9IjgzIiBjeT0iMTcyIiByPSI3Ii8+PHBhdGggZD0iTTc5IDE1Nmg4bS04IDE2aDhNMTUxIDY4aDEwdjEzaC0xMHpNMTM1IDY4aDEwdjhoLTEweiIvPg0KIDwvZz4NCjwvc3ZnPg0K" alt="Illustration d’une carte à microcontrôleur"></div>
+        <div class="planche lavande"><img src="carte.svg" alt="Illustration d’une carte à microcontrôleur"></div>
       </div>
       <article class="fiche">
         <h2>Une boîte pour les trajets</h2>
@@ -1166,53 +512,210 @@ a .planche > * { transition: scale .32s ease; }
         <h2>Présenter le projet aux étudiants</h2>
         <div>
           <p>L’affiche préparée pour le bureau des étudiants (BDE) présente la boîte, son utilité et son prix. Elle annonce un tarif de 4 € pour la boîte, avec un supplément de 1 € pour la personnalisation.</p>
-          <a href="https://drive.google.com/file/d/1U1rZGSJoI4-Ewpteq7jklav4og-9JsDM/view" target="_blank" rel="noopener noreferrer">Voir l’affiche du projet (PDF)</a>
+          <a href="protege-ton-arduino.pdf" target="_blank" rel="noopener noreferrer">Voir l’affiche du projet (PDF)</a>
         </div>
       </article>
     </section>
 
-<!-- PAGE 6 : COMPÉTENCES -->
     <section id="competences" class="page" hidden>
-      <div class="titre-page">
-        <p class="repere">BUT 1 · Apprentissages</p>
-        <h1>Mes compétences</h1>
-        <p class="intro">
-          Les apprentissages du semestre et les exemples de travaux qui permettent de les illustrer.
-        </p>
+      <div class="en-tete-etude">
+        <p class="repere lieu">BUT GEII · Semestre 1</p>
+        <h1>Mes <em>compétences</em></h1>
+      </div>
+      <div class="choix-etude" role="group" aria-label="Choisir une compétence">
+        <a href="#competences/concevoir">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 5h11m-5.5 0v5m-4 0h8v9h-8zM10.5 19v12M5 31h11M11 23h17v-8"/><circle cx="28" cy="12" r="3"/><circle cx="11" cy="23" r="1.5" fill="currentColor"/></svg>
+          Concevoir</a>
+        <a href="#competences/verifier">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="5" width="32" height="23" rx="4"/><path d="M7 18h5l4-8 5 13 3-6h5M8 31h4m12 0h4"/></svg>
+          Vérifier</a>
+        <a href="#competences/manager">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="13" cy="11" r="6"/><path d="M2 30v-3a11 8 0 0 1 22 0v3M24 6a5.5 5.5 0 0 1 0 11m3 4q7 1 7 9"/></svg>
+          Manager</a>
       </div>
 
-      <details id="competence-concevoir" open>
-        <summary>Concevoir</summary>
-        <p><strong>AC11.01 — Produire une analyse fonctionnelle.</strong>
-          Dans le thermomètre de bain, le capteur convertit la température en tension. Les comparateurs utilisent ensuite cette tension pour commander les voyants.</p>
-        <p><strong>AC11.02 — Réaliser un prototype.</strong>
-          Preuve possible : une photo annotée du montage ou un extrait
-          commenté du programme que j’ai écrit.</p>
-        <p><strong>AC11.03 — Rédiger un dossier de fabrication.</strong>
-          Preuve possible : une page que j’ai rédigée à partir du dossier
-          de conception.</p>
-        <a href="#tdb">Voir le projet thermomètre de bain</a>
-      </details>
+      <article id="competence-concevoir" data-volet="concevoir">
+        <div class="cas">
+          <div>
+            <p class="repere">AC11.01 · Analyse fonctionnelle</p>
+            <h2>Deux seuils, trois voyants</h2>
+            <p>Pour notre thermomètre de bain, il fallait transformer une température en une indication immédiatement lisible. J’ai suivi le signal du capteur jusqu’aux trois voyants pour comprendre le rôle de chaque bloc.</p>
+            <p>À 37 °C, le capteur fournit 370 mV. Cette tension se situe entre les deux références que j’ai calculées. Les comparateurs ne signalent ni froid ni chaud, ce qui active le voyant vert.</p>
+            <a class="action-etude" href="#laboratoire/pont">Modifier les résistances</a>
+          </div>
+          <figure class="document vert">
+            <svg viewBox="0 0 430 238" role="img" aria-label="Le pont sous 5 volts fournit les tensions de référence de 390 et 360 millivolts.">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M139 19v17m-9 0h18v32h-18zM139 68v24m-9 0h18v32h-18zM139 124v24m-9 0h18v32h-18zM139 180v25m-13 0h26m-21 6h16m-11 6h6M139 80h104m-104 56h104"/>
+                <circle cx="139" cy="17" r="4"/><circle cx="139" cy="80" r="3" fill="currentColor"/><circle cx="139" cy="136" r="3" fill="currentColor"/>
+                <circle cx="247" cy="80" r="4"/><circle cx="247" cy="136" r="4"/>
+              </g>
+              <g fill="currentColor" font-family="Consolas,monospace" font-size="17">
+                <text x="155" y="22">+5 V</text>
+                <g text-anchor="end"><text x="113" y="58">46,1 kΩ</text><text x="113" y="114">300 Ω</text><text x="113" y="170">3,6 kΩ</text></g>
+                <text x="264" y="86">390 mV</text><text x="264" y="142">360 mV</text>
+              </g>
+              <g fill="#803927" font-size="19" font-weight="600"><text x="345" y="86">39 °C</text><text x="345" y="142">36 °C</text></g>
+            </svg>
+            <figcaption>Pont diviseur à deux sorties · Schéma redessiné d’après notre exposé de conception, diapos 7 et 8.</figcaption>
+          </figure>
+        </div>
+        <div class="cas secondaire">
+          <div>
+            <p class="repere">AC11.02 et AC11.03 · Prototype et fabrication</p>
+            <h2>Préparer le montage du Rafale</h2>
+            <p>Avec Hugo, j’ai rédigé le dossier de fabrication de la carte lumière. Les repères du schéma permettent de retrouver les composants dans la nomenclature avant de les souder. Pour C1, il faut aussi respecter la polarité.</p>
+            <a href="#rafale" class="texte">Voir la carte et son schéma</a>
+          </div>
+          <figure class="document papier">
+            <table><caption>Extrait de la nomenclature</caption>
+              <thead><tr><th>Repère</th><th>Valeur</th><th>Caractéristique</th></tr></thead>
+              <tbody><tr><th>R1</th><td>22 kΩ</td><td>250 mW</td></tr><tr><th>R2</th><td>1,5 kΩ</td><td>250 mW</td></tr><tr><th>C1</th><td>100 µF</td><td>Polarisé · 35 V</td></tr><tr><th>U1</th><td>NE555</td><td>Boîtier DIP8</td></tr></tbody>
+            </table>
+            <figcaption>Dossier de fabrication du Rafale miniature · Carte lumière, p. 4.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article id="competence-verifier" data-volet="verifier" hidden>
+        <div class="cas">
+          <div>
+            <p class="repere">AC12.01 · Procédure d’essais</p>
+            <h2>Combien de temps dure l’éclair ?</h2>
+            <p>Pour vérifier le feu jaune du Rafale, je distingue la durée de l’éclair de la période. La LED s’allume quand la sortie du NE555 est à l’état bas. Je dois donc lire la largeur du creux à l’oscilloscope.</p>
+            <p>Avec les composants de notre carte, je calcule un éclair de 104 ms toutes les 1,73 s. Les deux valeurs théoriques respectent la tolérance de 20 %.</p>
+            <a class="action-etude" href="#laboratoire/rafale">Tester le clignotement</a>
+          </div>
+          <figure class="document ciel">
+            <svg viewBox="0 0 440 220" role="img" aria-label="Consigne du Rafale. Un état bas de 100 millisecondes et une période de 1,9 seconde entre deux fronts descendants.">
+              <g fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M58 31v151m17-85v85m306-151v151" stroke-dasharray="4 5"/>
+                <path d="M58 51H381m-323-5v10m323-10v10"/>
+                <path d="M14 83H58v60h17V83h306v60h17V83h28" stroke-width="3"/>
+                <path d="M58 174h17l19 15h18" stroke="#9f4020"/>
+              </g>
+              <g font-size="18" fill="currentColor"><text x="220" y="36" text-anchor="middle">Période · 1,90 s</text><text x="120" y="195" fill="#8d361a">LED allumée · 100 ms</text></g>
+            </svg>
+            <figcaption>Consigne du dossier de vérification · Signal théorique, avant comparaison aux mesures.</figcaption>
+          </figure>
+        </div>
+        <div class="cas secondaire">
+          <div>
+            <p class="repere">AC12.02 et AC12.03 · Analyse d’un défaut</p>
+            <h2>Repérer une inversion sur le schéma</h2>
+            <p>Dans notre dossier du thermomètre, nous avons relevé deux points à corriger avant fabrication. Les entrées du comparateur « chaud » étaient inversées et les trois LED étaient orientées à l’envers pour une commande active à l’état haut.</p>
+            <p>Pour que le rouge s’allume au-dessus de 39 °C, le signal du capteur doit arriver sur l’entrée positive de U1:B. Les cathodes des LED doivent être reliées à la masse.</p>
+            <a class="texte" href="#tdb">Rejouer les trois cas sur le thermomètre</a>
+          </div>
+          <figure class="document papier">
+            <table><caption>Contrôles prévus après correction</caption>
+              <thead><tr><th>Eau</th><th>Capteur</th><th>Seul voyant attendu</th></tr></thead>
+              <tbody><tr><td>35 °C</td><td>350 mV</td><td>Bleu</td></tr><tr><td>37 °C</td><td>370 mV</td><td>Vert</td></tr><tr><td>40 °C</td><td>400 mV</td><td>Rouge</td></tr></tbody>
+            </table>
+            <figcaption>Exposé de conception · Diapos 10, 17 et 23. Résultats attendus, à vérifier sur la carte.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article id="competence-manager" data-volet="manager" hidden>
+        <div class="cas">
+          <div>
+            <p class="repere">Organisation du travail · Équipe 37</p>
+            <h2>Se mettre d’accord sur les seuils</h2>
+            <p>Pour présenter notre thermomètre, j’ai expliqué comment obtenir les deux tensions de référence. Mon binôme a ensuite montré comment les comparateurs utilisent ces tensions pour piloter les voyants.</p>
+            <p>Le point de passage entre nos deux parties, c’était le cas de l’eau à 37 °C. Je devais fournir une valeur exploitable, 370 mV, et nous devions retrouver le même résultat dans le schéma logique et dans l’exposé.</p>
+            <a class="action-etude" href="#tdb">Voir le travail du binôme</a>
+          </div>
+          <figure class="document feuille">
+            <h3>Notre plan de présentation</h3>
+            <ol>
+              <li><span>Diapos 6 à 8</span><strong>Jules · Capteur et seuils</strong></li>
+              <li><span>Diapos 9 à 13</span><strong>Mon binôme · Logique et voyants</strong></li>
+              <li><span>Diapos 14 à 16</span><strong>Jules · Batterie et alimentation</strong></li>
+              <li><span>Diapo 23</span><strong>Ensemble · Bilan et essais prévus</strong></li>
+            </ol>
+            <figcaption>Extrait du déroulé de notre exposé · Thermomètre de bain, décembre 2026.</figcaption>
+          </figure>
+        </div>
+        <div class="cas secondaire">
+          <div><p class="repere">Travail en équipe</p><h2>Préparer l’assemblage à deux</h2>
+            <p>Sur le Rafale, les deux cartes doivent s’emboîter dans le fuselage. Avec Hugo, nous avons placé les connecteurs sous la carte lumière. Le schéma électrique seul ne donne pas le sens de montage.</p>
+            <p>J’en retiens qu’avant de souder, il faut aussi partager la même vue de l’assemblage final.</p>
+            <a href="#rafale" class="texte">Découvrir le Rafale miniature</a>
+          </div>
+          <div class="planche ciel"><svg viewBox="50 -7 380 342" aria-label="Rafale miniature et ses trois feux" role="img"><use href="#rafale-vignette"/></svg></div>
+        </div>
+      </article>
+    </section>
 
-      <details id="competence-verifier">
-        <summary>Vérifier</summary>
-        <p><strong>AC12.01 — Appliquer une procédure d’essais.</strong>
-          Preuve possible : une procédure suivie et mon tableau de résultats.</p>
-        <p><strong>AC12.02 — Identifier un dysfonctionnement.</strong>
-          Preuve possible : une mesure qui m’a permis de repérer une anomalie.</p>
-        <p><strong>AC12.03 — Décrire un dysfonctionnement.</strong>
-          Preuve possible : le symptôme observé, les conditions d’apparition
-          et le comportement attendu.</p>
-      </details>
-
-      <details id="competence-manager">
-        <summary>Manager</summary>
-        <p><strong>Organiser le travail.</strong> Je peux joindre le
-          planning et y repérer une tâche dont j’étais responsable.</p>
-        <p><strong>Prendre une décision en équipe.</strong> Je peux
-          expliquer un désaccord technique, les solutions proposées
-          et la décision prise ensemble.</p>
-      </details>
+    <section id="laboratoire" class="page" hidden>
+      <div class="en-tete-etude">
+        <p class="repere lieu">Électronique · Simulations théoriques</p>
+        <h1>Mon <em>laboratoire</em></h1>
+      </div>
+      <div class="choix-etude duo" role="group" aria-label="Choisir le montage">
+        <a href="#laboratoire/pont">Pont diviseur</a>
+        <a href="#laboratoire/rafale">Clignotement du Rafale</a>
+      </div>
+      <article data-volet="pont">
+        <div class="banc">
+          <div class="instrument-labo vert">
+            <svg viewBox="0 0 450 275" role="img" aria-label="Pont diviseur de tension avec deux sorties calculées en temps réel">
+              <g fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M167 29V45m-10 0h20v34h-20zM167 79v33m-10 0h20v34h-20zM167 146v33m-10 0h20v34h-20zM167 213v27m-15 0h30m-25 7h20m-15 7h10M167 95h106m-106 67h106"/>
+                <circle cx="167" cy="24" r="5"/><circle cx="167" cy="95" r="3" fill="currentColor"/><circle cx="167" cy="162" r="3" fill="currentColor"/>
+                <circle cx="278" cy="95" r="5"/><circle cx="278" cy="162" r="5"/>
+              </g>
+              <g fill="currentColor" font-family="Consolas,monospace" font-size="19">
+                <text x="185" y="30">+5 V</text>
+                <g text-anchor="end"><text x="138" y="69" id="rhaut-svg"/><text x="138" y="135" id="rmilieu-svg"/><text x="138" y="202" id="rbas-svg"/></g>
+                <text x="296" y="101" id="haut-mv"/><text x="296" y="168" id="bas-mv"/>
+              </g>
+            </svg>
+            <div class="diagnostic"><span id="led-labo"></span><strong id="etat-labo"></strong><span id="zone-labo"></span></div>
+          </div>
+          <div>
+            <h2>Quand le voyant change-t-il ?</h2>
+            <p>Augmente la résistance du bas et observe la couleur à 37 °C. Les deux seuils dépendent du même courant.</p>
+            <label class="reglage" for="rhaut">Résistance du haut<output id="rhaut-val" for="rhaut"></output><input type="range" id="rhaut" min="40000" max="50000" step="100" value="46100"></label>
+            <label class="reglage" for="rmilieu">Résistance du milieu<output id="rmilieu-val" for="rmilieu"></output><input type="range" id="rmilieu" min="100" max="900" step="10" value="300"></label>
+            <label class="reglage" for="rbas">Résistance du bas<output id="rbas-val" for="rbas"></output><input type="range" id="rbas" min="3000" max="4200" step="10" value="3600"></label>
+            <label class="reglage" for="eau">Température de l’eau<output id="eau-val" for="eau"></output><input type="range" id="eau" min="5" max="50" step="0.1" value="37"></label>
+            <button type="button" class="action-etude" id="origine-pont">Rétablir le montage</button>
+          </div>
+        </div>
+        <details class="choix-site"><summary>Retrouver les calculs</summary>
+          <p>Le capteur délivre 10 mV par degré. Le modèle suppose des résistances idéales et des sorties sans charge. Aux seuils exacts, la convention de simulation donne le vert.</p>
+          <p id="calcul-pont"></p>
+          <p>Le courant vaut 5 V divisés par la somme des résistances. On le multiplie par la résistance du bas pour le seuil bas, puis par la somme des résistances du bas et du milieu pour le seuil haut.</p>
+        </details>
+        <div class="liens-labo"><a class="texte" href="#tdb">Thermomètre de bain</a><a class="texte" href="#competences/concevoir">Compétence Concevoir</a></div>
+      </article>
+      <article data-volet="rafale" hidden>
+        <div class="banc">
+          <div class="instrument-labo ciel">
+            <p class="repere">Sortie du NE555 · 4 secondes</p>
+            <svg viewBox="0 0 450 220" role="img" aria-label="Chronogramme calculé sur quatre secondes. Les zones jaunes indiquent les éclairs du feu.">
+              <path d="M25 35H425M25 155H425M25 35V155M125 35V155M225 35V155M325 35V155M425 35V155" stroke="currentColor" opacity=".4" stroke-dasharray="4 4"/>
+              <path id="flashs-labo" fill="#ffbf35" opacity=".75"/>
+              <path id="trace-labo" fill="none" stroke="currentColor" stroke-width="3"/>
+              <g font-size="17" text-anchor="middle" fill="currentColor"><text x="25" y="185">0 s</text><text x="125" y="185">1 s</text><text x="225" y="185">2 s</text><text x="325" y="185">3 s</text><text x="425" y="185">4 s</text></g>
+            </svg>
+            <div class="diagnostic"><strong id="temps-labo"></strong><span id="bilan-labo"></span></div>
+          </div>
+          <div>
+            <h2>Un éclair toutes les 1,9 s</h2>
+            <p>La LED jaune s’allume à l’état bas. Modifie R1 pour espacer les éclairs sans changer leur durée, puis essaie C1.</p>
+            <label class="reglage" for="ra">R1<output id="ra-val" for="ra"></output><input type="range" id="ra" min="10000" max="36000" step="500" value="22000"></label>
+            <label class="reglage" for="rb">R2<output id="rb-val" for="rb"></output><input type="range" id="rb" min="500" max="3000" step="100" value="1500"></label>
+            <label class="reglage" for="cond">C1<output id="cond-val" for="cond"></output><input type="range" id="cond" min="50" max="150" step="5" value="100"></label>
+            <button type="button" class="action-etude" id="origine-rafale">Rétablir le montage</button>
+          </div>
+        </div>
+        <details class="choix-site"><summary>Comparer à la consigne</summary>
+          <p>Avec une tolérance de 20 %, l’éclair doit durer de 80 à 120 ms et la période de 1,52 à 2,28 s. Le calcul utilise les valeurs nominales des composants.</p>
+          <p>Durée de l’éclair = 0,693 × R2 × C1. Période = 0,693 × (R1 + 2 × R2) × C1. Avec les résistances en ohms et C1 en farads, les temps sont en secondes.</p>
+        </details>
+        <div class="liens-labo"><a class="texte" href="#rafale">Tester les trois LED</a><a class="texte" href="#competences/verifier">Compétence Vérifier</a></div>
+      </article>
     </section>
 
     <!-- PAGE 7 : PARCOURS PERSONNEL -->
@@ -1236,7 +739,7 @@ a .planche > * { transition: scale .32s ease; }
             <h2>Première année de BUT GEII à Bordeaux</h2>
             <p>En génie électrique et informatique industrielle, je travaille sur des montages concrets. Deux projets du premier semestre m’ont permis d’aborder des étapes différentes de la conception d’une carte.</p>
             <div class="etudes">
-              <a href="#tdb"><div class="planche vert"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyOTNlMzIiIHN0cm9rZS13aWR0aD0iMS43Ij4NCiAgPHBhdGggZD0iTTkyIDIwdjE0bS03IDBoMTR2MzJIODV6TTkyIDY2djI4bS03IDBoMTR2MzJIODV6TTkyIDEyNnYyOG0tNyAwaDE0djMySDg1ek05MiAxODZ2MjBtLTE0IDBoMjhtLTI0IDVoMjBtLTE2IDVoMTJNOTIgODBoMTE2TTkyIDE0MGgxMTYiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiI+PGNpcmNsZSBjeD0iOTIiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTQwIiByPSIzIi8+PC9nPg0KICA8Y2lyY2xlIGN4PSIyMTEiIGN5PSI4MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjE0MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjkyIiBjeT0iMTciIHI9IjMiLz4NCiAgPGcgZmlsbD0iIzI5M2UzMiIgc3Ryb2tlPSJub25lIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIj4NCiAgICA8dGV4dCB4PSIxMDUiIHk9IjIxIj4rNSBWPC90ZXh0Pjx0ZXh0IHg9IjE1IiB5PSI1NCI+NDYsMSBrzqk8L3RleHQ+PHRleHQgeD0iMzEiIHk9IjExNCI+MzAwIM6pPC90ZXh0Pjx0ZXh0IHg9IjIzIiB5PSIxNzQiPjMsNiBrzqk8L3RleHQ+DQogICAgPHRleHQgeD0iMTQ1IiB5PSI3MSI+MzkwIG1WPC90ZXh0Pjx0ZXh0IHg9IjE0NSIgeT0iMTMxIj4zNjAgbVY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Pont diviseur de tension à deux sorties"></div>
+              <a href="#tdb"><div class="planche vert"><img src="pont.svg" alt="Pont diviseur de tension à deux sorties"></div>
                 <div><h3>Calculer les seuils</h3><p>Pour le thermomètre de bain, j’ai dimensionné un pont diviseur qui fournit deux tensions de référence, 360 et 390 mV.</p></div>
               </a>
               <a href="#rafale"><div class="planche ciel"><svg viewBox="50 -7 380 342" aria-hidden="true"><use href="#rafale-vignette"/></svg></div>
@@ -1331,291 +834,5 @@ a .planche > * { transition: scale .32s ease; }
     </div>
   </footer>
 
-<script>
-
-/* NAVIGATION ENTRE LES PAGES */
-const pages = Array.from(document.querySelectorAll(".page"));
-const liensMenu = document.querySelectorAll("nav a");
-const projets = ["tdb", "rafale", "personnels", "arduino"];
-
-function afficherPage() {
-  const [destination, competence] = window.location.hash.slice(1).split("/");
-  const active = pages.find(page => page.id === destination) || pages[0];
-
-  for (const page of pages) {
-    page.hidden = page !== active;
-  }
-
-  const rubrique = projets.includes(active.id) ? "projets" : active.id;
-
-  for (const lien of liensMenu) {
-    if (lien.hash === "#" + rubrique) {
-      lien.setAttribute("aria-current", "page");
-    } else {
-      lien.removeAttribute("aria-current");
-    }
-  }
-
-  document.title = active.querySelector("h1").innerText
-    .replace(/\s+/g, " ") + " | BUT GEII";
-
-  const detail = active.id === "competences" && competence
-    ? document.getElementById("competence-" + competence)
-    : null;
-  if (detail && active.contains(detail)) {
-    detail.open = true;
-    detail.scrollIntoView();
-  } else {
-    window.scrollTo(0, 0);
-  }
-}
-
-window.addEventListener("hashchange", afficherPage);
-afficherPage();
-const theme = document.querySelector('#theme');
-function changeTheme(sombre) {
-  document.documentElement.classList.toggle('sombre', sombre);
-  theme.setAttribute('aria-pressed', String(sombre));
-  theme.title = sombre ? 'Revenir au mode clair' : 'Mode sombre';
-}
-changeTheme(localStorage.getItem('theme') === 'sombre');
-theme.onclick = () => {
-  const sombre = !document.documentElement.classList.contains('sombre');
-  changeTheme(sombre);
-  localStorage.setItem('theme', sombre ? 'sombre' : 'clair');
-};
-
-const amplitude = document.querySelector('#amp');
-const frequence = document.querySelector('#freq');
-const lecture = document.querySelector('#lecture');
-const ondes = document.querySelector('#ondes');
-const courbes = Array.from({length: 38}, () => {
-  const ligne = document.createElementNS(ondes.namespaceURI, 'polyline');
-  ondes.append(ligne);
-  return ligne;
-});
-const echantillons = Array.from({length:179}, (_, i) => {
-  const x = 32 + i * 3;
-  return {x, enveloppe: 72 * Math.exp(-(((x - 300) / 160) ** 2))};
-});
-let phase = 0;
-let image = null;
-let enPause = false;
-const accueil = document.querySelector('#accueil');
-let precedent;
-function tracer() {
-  const a = amplitude.valueAsNumber;
-  const f = frequence.valueAsNumber;
-  courbes.forEach((courbe, ligne) => {
-    const points = echantillons.map(({x, enveloppe}) => {
-      const y = 96 + ligne * 4.1 + a * enveloppe * Math.sin(x * f / 59 + ligne / 12 - phase);
-      return x + ',' + y.toFixed(2);
-    });
-    courbe.setAttribute('points', points.join(' '));
-  });
-}
-function regler() {
-  for (const commande of [amplitude, frequence]) {
-    const valeur = commande.valueAsNumber.toFixed(2).replace('.', ',') + ' ×';
-    commande.labels[0].querySelector('span').textContent = valeur;
-    commande.setAttribute('aria-valuetext', valeur);
-  }
-  tracer();
-}
-function animer(temps) {
-  if (temps - precedent >= 32) {
-    phase += Math.min(temps - precedent, 100) * 0.0016;
-    precedent = temps;
-    tracer();
-  }
-  image = requestAnimationFrame(animer);
-}
-function synchroniserOndes() {
-  const actif = !enPause && !accueil.hidden && !document.hidden;
-  if (image !== null) cancelAnimationFrame(image);
-  image = null;
-  if (actif) {
-    precedent = performance.now();
-    image = requestAnimationFrame(animer);
-  }
-  lecture.title = actif ? 'Mettre en pause' : 'Animer les ondes';
-  lecture.setAttribute('aria-label', lecture.title);
-  lecture.querySelector('path').setAttribute('d', actif ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 3L17 10 5 17Z');
-}
-lecture.onclick = () => {
-  enPause = !enPause;
-  synchroniserOndes();
-};
-amplitude.oninput = frequence.oninput = regler;
-document.querySelector('#reset').onclick = () => {
-  phase = 0;
-  amplitude.value = frequence.value = 1;
-  regler();
-};
-window.addEventListener('hashchange', () => {
-  if (!accueil.hidden) enPause = false;
-  synchroniserOndes();
-});
-document.addEventListener('visibilitychange', synchroniserOndes);
-regler();
-synchroniserOndes();
-
-const temperature = document.querySelector('#temperature');
-const voyants = document.querySelectorAll('.voyants i');
-function simuler() {
-  const t = temperature.valueAsNumber;
-  const tension = Math.round(t * 10);
-  const etat = tension < 360 ? 0 : tension > 390 ? 2 : 1;
-  const valeur = t.toFixed(1).replace('.', ',') + ' °C';
-  document.querySelector('#degres').value = valeur;
-  temperature.setAttribute('aria-valuetext', valeur);
-  voyants.forEach((v, i) => v.classList.toggle('actif', i === etat));
-  document.querySelector('#decision').value = ['Froid · LED bleue','Tiède · LED verte','Chaud · LED rouge'][etat];
-  const zone = ['sous le seuil de 360 mV','dans la plage de 360 à 390 mV','au-dessus du seuil de 390 mV'][etat];
-  document.querySelector('#comparaison').textContent = 'Le LM35DZ délivre ' + tension + ' mV, ' + zone + '.';
-}
-temperature.oninput = simuler;
-document.querySelectorAll('#exemples button').forEach(bouton => {
-  bouton.onclick = () => {
-    temperature.value = parseInt(bouton.textContent, 10);
-    simuler();
-  };
-});
-simuler();
-
-/* SAÉ SLR — chronogramme du NE555, durées en millisecondes */
-{
-  const page = document.querySelector('#rafale');
-  const curseur = page.querySelector('#instant');
-  const lire = page.querySelector('#lire-feu');
-  const cible = page.querySelector('#cible');
-  const calcul = page.querySelector('#calcul');
-  const indication = page.querySelector('#mode-slr');
-  const feux = ['rouge', 'jaune', 'verte'].map(couleur => ({
-    couleur,
-    voyant: page.querySelector('#feu-' + couleur),
-    commande: page.querySelector('#mode-' + couleur),
-    normal: couleur === 'jaune' ? 'flash' : 'fixe'
-  }));
-  const etat = page.querySelector('#etat-feu');
-  const r1 = 22000, r2 = 1500, c1 = 100e-6;
-  let duree, periode, animation = null, origine;
-
-  let dernierEclair = null;
-  let clignotants = [];
-
-  function afficherInstant(t) {
-    const ms = Math.floor(t);
-    const eclair = ms < duree;
-    curseur.value = ms;
-    if (eclair !== dernierEclair) {
-      for (const {voyant, commande} of feux) {
-        const mode = commande.value;
-        const allume = mode === 'fixe' || (mode === 'flash' && eclair);
-        voyant.classList.toggle('eteint', !allume);
-        commande.parentElement.classList.toggle('eteint', !allume);
-      }
-      dernierEclair = eclair;
-    }
-    const phase = clignotants.length ? (eclair ? 'Éclair' : 'Repos') : 'Aucun clignotement';
-    etat.textContent = clignotants.length ? ms + ' ms · ' + phase : phase;
-    curseur.setAttribute('aria-valuetext', ms + ' ms · ' + phase);
-  }
-
-  function arreter() {
-    cancelAnimationFrame(animation);
-    animation = null;
-    lire.textContent = 'Animer';
-  }
-
-  function avancer(temps) {
-    afficherInstant(Math.max(0, temps - origine) % periode);
-    animation = requestAnimationFrame(avancer);
-  }
-
-  function demarrer() {
-    if (animation !== null || !clignotants.length) return;
-    origine = performance.now() - curseur.valueAsNumber;
-    lire.textContent = 'Pause';
-    animation = requestAnimationFrame(avancer);
-  }
-
-  function reglerFeux() {
-    dernierEclair = null;
-    clignotants = feux.filter(feu => feu.commande.value === 'flash');
-    const standard = feux.every(feu => feu.commande.value === feu.normal);
-    const noms = clignotants.map(feu => feu.couleur);
-    const liste = new Intl.ListFormat('fr').format(noms);
-    const texte = noms.length > 1 ? 'Les LED ' + liste + ' clignotent ensemble.'
-      : noms.length ? 'La LED ' + liste + ' clignote.' : 'Aucune LED ne clignote.';
-    indication.textContent = standard ? 'Sur la maquette, seule la LED jaune clignote.'
-      : 'Test libre · ' + texte;
-    const couleur = noms.length === 1 ? clignotants[0].voyant.style.getPropertyValue('--couleur') : '#9a88db';
-    page.querySelector('#plage-flash').setAttribute('fill', couleur);
-    lire.disabled = !noms.length;
-    if (lire.disabled) arreter();
-    afficherInstant(curseur.valueAsNumber);
-  }
-
-  function modeSLR(theorique) {
-    const relancer = animation !== null;
-    arreter();
-    cible.setAttribute('aria-pressed', String(!theorique));
-    calcul.setAttribute('aria-pressed', String(theorique));
-    periode = theorique ? Math.round(1000 * .693 * (r1 + 2 * r2) * c1) : 1900;
-    duree = theorique ? Math.round(1000 * .693 * r2 * c1) : 100;
-    curseur.max = periode - 1;
-    const fin = (periode / 1000).toFixed(2).replace('.', ',') + ' s';
-    page.querySelector('#periode').textContent = fin;
-    page.querySelector('#fin-cycle').textContent = fin;
-    page.querySelector('#flash').textContent = duree + ' ms';
-    const x = 500 * duree / periode;
-    page.querySelector('#plage-flash').setAttribute('width', x);
-    page.querySelector('#signal-slr').setAttribute('d', 'M0 50H' + x + 'V10H500');
-    curseur.value = 0;
-    reglerFeux();
-    if (relancer) demarrer();
-  }
-
-  for (const {commande, voyant} of feux) {
-    commande.onchange = () => {
-      reglerFeux();
-      if (commande.value === 'flash') {
-        arreter();
-        afficherInstant(0);
-        demarrer();
-      }
-    };
-    voyant.onclick = () => {
-      commande.selectedIndex = (commande.selectedIndex + 1) % commande.options.length;
-      commande.onchange();
-    };
-  }
-  page.querySelector('#reset-slr').onclick = () => {
-    arreter();
-    for (const feu of feux) feu.commande.value = feu.normal;
-    modeSLR(false);
-  };
-  cible.onclick = () => modeSLR(false);
-  calcul.onclick = () => modeSLR(true);
-  curseur.onpointerdown = arreter;
-  curseur.oninput = () => {
-    arreter();
-    afficherInstant(curseur.valueAsNumber);
-  };
-  lire.onclick = () => {
-    if (animation !== null) return arreter();
-    demarrer();
-  };
-  window.addEventListener('hashchange', () => { if (page.hidden) arreter(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) arreter(); });
-  modeSLR(false);
-}
-
-const schema=document.querySelector(".detail-slr");
-schema.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(schema.querySelector("img").getAttribute("src").split(",")[1]), c=>c.charCodeAt(0))],{type:"image/png"}));
-schema.target="_blank";
-schema.rel="noopener";
-</script>
 </body>
 </html>
